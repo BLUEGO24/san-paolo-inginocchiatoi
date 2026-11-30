@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: san-paolo-inginocchiatoi
+    env: node
+    plan: free
+    buildCommand: echo "San Paolo PWA Ready"
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GITHUB_OWNER
+        value: giampylia
+      - key: GITHUB_REPO
+        value: san-paolo-inginocchiatoi
+      - key: GITHUB_BACKUP_BRANCH
+        value: backups
+      - key: GITHUB_TOKEN
+        sync: false

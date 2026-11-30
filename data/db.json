@@ -1,0 +1,146 @@
+{
+  "volunteers": [
+    "Chicca",
+    "Donwii",
+    "Franco",
+    "Gaetano",
+    "Giampiero",
+    "Giovanni"
+  ],
+  "bookings": {
+    "2026-12-01|09:30": [
+      "Giampiero"
+    ],
+    "2026-12-01|10:30": [
+      "Giampiero"
+    ],
+    "2026-12-01|11:30": [
+      "Giampiero"
+    ]
+  },
+  "benches": [
+    {
+      "id": "nd-vuoto",
+      "zone": "Navata destra",
+      "type": "Banco vuoto",
+      "quantity": 4,
+      "kneelersPerBench": 0,
+      "done": 0
+    },
+    {
+      "id": "nd-corto",
+      "zone": "Navata destra",
+      "type": "Banco corto",
+      "quantity": 4,
+      "kneelersPerBench": 3,
+      "done": 0
+    },
+    {
+      "id": "nd-medio",
+      "zone": "Navata destra",
+      "type": "Banco medio",
+      "quantity": 9,
+      "kneelersPerBench": 3,
+      "done": 0
+    },
+    {
+      "id": "cd-medio",
+      "zone": "Centro destra",
+      "type": "Banco medio",
+      "quantity": 2,
+      "kneelersPerBench": 3,
+      "done": 0
+    },
+    {
+      "id": "cd-lungo",
+      "zone": "Centro destra",
+      "type": "Banco lungo",
+      "quantity": 18,
+      "kneelersPerBench": 7,
+      "done": 0
+    },
+    {
+      "id": "cs-corto",
+      "zone": "Centro sinistra",
+      "type": "Banco corto",
+      "quantity": 2,
+      "kneelersPerBench": 3,
+      "done": 0
+    },
+    {
+      "id": "cs-lungo",
+      "zone": "Centro sinistra",
+      "type": "Banco lungo",
+      "quantity": 18,
+      "kneelersPerBench": 7,
+      "done": 0
+    },
+    {
+      "id": "ns-corto-5",
+      "zone": "Navata sinistra",
+      "type": "Banco corto",
+      "quantity": 1,
+      "kneelersPerBench": 5,
+      "done": 0
+    },
+    {
+      "id": "ns-corto-2",
+      "zone": "Navata sinistra",
+      "type": "Banco corto",
+      "quantity": 1,
+      "kneelersPerBench": 2,
+      "done": 0
+    },
+    {
+      "id": "ns-corto-3",
+      "zone": "Navata sinistra",
+      "type": "Banco corto",
+      "quantity": 7,
+      "kneelersPerBench": 3,
+      "done": 0
+    },
+    {
+      "id": "ns-medio",
+      "zone": "Navata sinistra",
+      "type": "Banco medio",
+      "quantity": 9,
+      "kneelersPerBench": 3,
+      "done": 0
+    },
+    {
+      "id": "conf-vuoto",
+      "zone": "Confessionali",
+      "type": "Banco vuoto",
+      "quantity": 4,
+      "kneelersPerBench": 0,
+      "done": 0
+    }
+  ],
+  "materials": [
+    {
+      "id": "86641da6-027f-47f8-901a-3330e4666496",
+      "name": "cavalletti",
+      "broughtBy": "",
+      "createdAt": "2026-11-30T20:40:01.133Z"
+    },
+    {
+      "id": "87640c86-2b31-4d13-ad0e-eabf08bc5380",
+      "name": "sparapunti",
+      "broughtBy": "",
+      "createdAt": "2026-11-30T20:40:09.760Z"
+    },
+    {
+      "id": "dfd596ed-6552-486d-b82d-c8ddeb88ad8c",
+      "name": "telo per  protezione pavimento",
+      "broughtBy": "",
+      "createdAt": "2026-11-30T20:40:31.932Z"
+    },
+    {
+      "id": "f3e24995-591e-4b9c-84d9-aa63ebc3ca34",
+      "name": "sega da banco",
+      "broughtBy": "",
+      "createdAt": "2026-11-30T20:40:46.979Z"
+    }
+  ],
+  "updatedAt": "2026-11-30T20:48:27.598Z"
+}

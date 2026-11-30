@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#AE1815" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="San Paolo" />
+  <title>Chiesa San Paolo · Inginocchiatoi</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="/icons/favicon.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- WIDGET INIZIALE / ACCESSO (SFONDO ROSSO ESATTO DEL LOGO) -->
+  <section id="login-screen" class="login-screen" aria-label="Accesso volontario">
+    <div class="login-card">
+      <div class="login-logo-wrap">
+        <img
+          src="/icons/logo-symbol.png"
+          alt="Logo Chiesa San Paolo"
+          class="login-logo"
+          width="144"
+          height="144"
+        />
+      </div>
+      <p class="login-eyebrow">Chiesa San Paolo · Cagliari</p>
+      <h1 class="login-title">Manutenzione Inginocchiatoi</h1>
+      <p class="login-subtitle">Inserisci il tuo nome (solo nome, senza cognome) per accedere. La PWA ti ricorderà automaticamente.</p>
+
+      <div id="login-chips" class="login-chips" aria-label="Volontari registrati"></div>
+
+      <form id="login-form" class="login-form" autocomplete="off">
+        <label for="login-name-input" class="sr-only">Il tuo nome</label>
+        <input
+          id="login-name-input"
+          type="text"
+          inputmode="text"
+          autocapitalize="words"
+          placeholder="Scrivi il tuo nome (es. Giampiero)"
+          maxlength="40"
+          required
+        />
+        <button type="submit" class="login-submit">Entra</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- APPLICAZIONE PRINCIPALE -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="/icons/logo-symbol.png" alt="" class="header-logo" width="32" height="32" />
+        <div class="header-titles">
+          <span class="header-title">San Paolo · Cagliari</span>
+          <span class="header-subtitle" id="header-page-label">Calendario turni</span>
+        </div>
+      </div>
+
+      <button type="button" id="user-pill-btn" class="user-pill" title="Cambia volontario">
+        <span class="user-dot" aria-hidden="true"></span>
+        <span id="current-user-name"></span>
+        <svg class="user-chevron" viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+        </svg>
+      </button>
+    </header>
+
+    <main class="app-main">
+      <!-- PAGINA 1: CALENDARIO -->
+      <section id="view-calendar" class="view active" aria-labelledby="tab-calendar">
+        <div class="calendar-toolbar">
+          <button type="button" id="week-prev" class="icon-btn" aria-label="Settimana precedente">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="week-label-wrap">
+            <div id="week-range-label" class="week-range-label"></div>
+            <button type="button" id="week-today" class="today-btn">Oggi</button>
+          </div>
+          <button type="button" id="week-next" class="icon-btn" aria-label="Settimana successiva">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <div class="calendar-hint">
+          Tocca giorno e ora per prenotare o rimuovere il tuo turno.
+          <span id="my-week-count" class="my-week-count"></span>
+        </div>
+
+        <div class="calendar-scroll">
+          <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Calendario settimanale"></div>
+        </div>
+      </section>
+
+      <!-- PAGINA 2: MAPPA INGINOCCHIATOI -->
+      <section id="view-map" class="view" aria-labelledby="tab-map">
+        <div class="progress-card">
+          <div class="progress-stats">
+            <div class="stat-box">
+              <span class="stat-label">Totali</span>
+              <strong id="stat-total" class="stat-value">358</strong>
+            </div>
+            <div class="stat-box stat-done">
+              <span class="stat-label">Fatti</span>
+              <strong id="stat-done" class="stat-value">0</strong>
+            </div>
+            <div class="stat-box stat-rem">
+              <span class="stat-label">Residuo</span>
+              <strong id="stat-remaining" class="stat-value">358</strong>
+            </div>
+          </div>
+          <div class="progress-bar-track" aria-label="Avanzamento lavori">
+            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+          <div id="progress-percent" class="progress-percent">0% completato</div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="kneeler-table" aria-label="Mappa inginocchiatoi">
+              <thead>
+                <tr>
+                  <th class="col-zone">Zona</th>
+                  <th class="col-ztot">Tot.</th>
+                  <th class="col-type">Tipo</th>
+                  <th class="col-num">Qtà</th>
+                  <th class="col-num">Ing.</th>
+                  <th class="col-num">Tot. Ing.</th>
+                  <th class="col-done">Fatto</th>
+                  <th class="col-res">Residuo</th>
+                </tr>
+              </thead>
+              <tbody id="benches-tbody"></tbody>
+              <tfoot id="benches-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGINA 3: VOLONTARI -->
+      <section id="view-volunteers" class="view" aria-labelledby="tab-volunteers">
+        <form id="add-volunteer-form" class="card-form" autocomplete="off">
+          <h2 class="section-heading">Aggiungi volontario</h2>
+          <div class="inline-form">
+            <input
+              id="new-volunteer-input"
+              type="text"
+              autocapitalize="words"
+              placeholder="Nome del volontario"
+              maxlength="40"
+              required
+            />
+            <button type="submit" class="primary-btn">Aggiungi</button>
+          </div>
+        </form>
+
+        <div class="list-card">
+          <div class="list-card-header">
+            <h2 class="section-heading">Volontari (<span id="volunteers-count">0</span>)</h2>
+            <span class="list-sub">In ordine alfabetico</span>
+          </div>
+          <ul id="volunteers-list" class="volunteers-list"></ul>
+        </div>
+      </section>
+
+      <!-- PAGINA 4: MATERIALE -->
+      <section id="view-materials" class="view" aria-labelledby="tab-materials">
+        <form id="add-material-form" class="card-form" autocomplete="off">
+          <h2 class="section-heading">Aggiungi attrezzo o materiale</h2>
+          <div class="stack-form">
+            <input
+              id="new-material-name"
+              type="text"
+              placeholder="Es. Avvitatore, viti legno, colla, martello..."
+              maxlength="80"
+              required
+            />
+            <div class="inline-form">
+              <select id="new-material-owner" aria-label="Chi lo porta">
+                <option value="">Chi lo porta? (nessuno per ora)</option>
+              </select>
+              <button type="submit" class="primary-btn">Aggiungi</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="list-card">
+          <div class="list-card-header">
+            <h2 class="section-heading">Elenco materiale (<span id="materials-count">0</span>)</h2>
+            <span class="list-sub">Trasparente = già portato da un volontario</span>
+          </div>
+          <ul id="materials-list" class="materials-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- MENU IN BASSO -->
+    <nav class="bottom-nav" aria-label="Menu principale">
+      <button type="button" id="tab-calendar" class="nav-btn active" data-view="calendar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span>Calendario</span>
+      </button>
+
+      <button type="button" id="tab-map" class="nav-btn" data-view="map">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/>
+        </svg>
+        <span>Mappa</span>
+      </button>
+
+      <button type="button" id="tab-volunteers" class="nav-btn" data-view="volunteers">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Volontari</span>
+      </button>
+
+      <button type="button" id="tab-materials" class="nav-btn" data-view="materials">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+        <span>Materiale</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- DIALOG CAMBIO UTENTE -->
+  <dialog id="switch-user-dialog" class="modal-dialog">
+    <div class="modal-content">
+      <h3>Cambia volontario</h3>
+      <p>Stai operando come <strong id="dialog-current-user"></strong>. Vuoi uscire e accedere con un altro nome?</p>
+      <div class="modal-actions">
+        <button type="button" id="dialog-cancel" class="secondary-btn">Annulla</button>
+        <button type="button" id="dialog-logout" class="primary-btn">Cambia nome</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

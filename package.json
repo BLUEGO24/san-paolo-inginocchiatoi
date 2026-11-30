@@ -1,0 +1,12 @@
+{
+  "name": "san-paolo-inginocchiatoi",
+  "version": "1.0.0",
+  "description": "PWA per la gestione della manutenzione degli inginocchiatoi della Chiesa San Paolo a Cagliari",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

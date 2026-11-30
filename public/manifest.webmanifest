@@ -1,0 +1,26 @@
+{
+  "name": "San Paolo — Manutenzione Inginocchiatoi",
+  "short_name": "San Paolo",
+  "description": "Gestione turni volontari, mappa inginocchiatoi e materiale per la Chiesa San Paolo a Cagliari",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#AE1815",
+  "theme_color": "#AE1815",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
