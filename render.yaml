@@ -9,7 +9,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: GITHUB_OWNER
-        value: giampylia
+        value: BLUEGO24
       - key: GITHUB_REPO
         value: san-paolo-inginocchiatoi
       - key: GITHUB_BACKUP_BRANCH
